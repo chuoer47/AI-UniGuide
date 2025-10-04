@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.example.consultant.mapper.ReservationMapper">
+    <!-- 插入预约信息 -->
+    <insert id="insertReservation" parameterType="com.example.consultant.pojo.Reservation">
+        insert into reservation
+            (name, gender, phone, communication_time, province, estimated_score)
+        values
+            (#{name}, #{gender}, #{phone}, #{communicationTime}, #{province}, #{estimatedScore})
+    </insert>
+
+    <!-- 更新预约信息 -->
+    <update id="updateReservation" parameterType="com.example.consultant.pojo.Reservation">
+        update reservation
+        set
+            name = #{name},
+            gender = #{gender},
+            phone = #{phone},
+            communication_time = #{communicationTime},
+            province = #{province},
+            estimated_score = #{estimatedScore}
+        where id = #{id}
+    </update>
+
+    <!-- 根据ID查询预约信息 -->
+    <select id="getReservationByPhone" parameterType="java.lang.Long" resultType="com.example.consultant.pojo.Reservation">
+        select id,
+               name,
+               gender,
+               phone,
+               communication_time as communicationTime,
+               province,
+               estimated_score    as estimatedScore
+        from reservation
+        where phone = #{phone}
+    </select>
+</mapper>
+
+
